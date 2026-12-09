@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Brand details and all page copy (services, packages, FAQ, areas) live in `src/lib/site.ts`; routes only render them. Why: one place to update content.
+- Colours come from tokens in `src/styles.css` (incl. `gold`, `gold-soft`, `primary-deep`, `whatsapp`); no hard-coded colour classes. Why: keeps the palette consistent.
