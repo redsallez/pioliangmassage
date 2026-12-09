@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import {
   ArrowRight,
   Check,
@@ -8,17 +8,18 @@ import {
   Home,
   Leaf,
   MapPin,
-  Menu,
   Phone,
   ShieldCheck,
   Sparkles,
   UserRound,
-  X,
 } from "lucide-react";
 
 import logo from "@/assets/logo-pioliang.png.asset.json";
 import spaRoom from "@/assets/spa-room.jpg";
 import spaKit from "@/assets/spa-kit.jpg";
+import { SiteFooter } from "@/components/site/SiteFooter";
+import { SiteHeader } from "@/components/site/SiteHeader";
+import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import {
   Accordion,
   AccordionContent,
@@ -31,7 +32,6 @@ import {
   faqs,
   heroPoints,
   highlights,
-  navLinks,
   packages,
   popular,
   priceList,
@@ -68,14 +68,6 @@ const btnSoft = `${btnBase} border border-border bg-secondary text-foreground ho
 const tag =
   "inline-flex items-center rounded-full border border-border bg-secondary px-3.5 py-1.5 text-xs font-medium text-foreground";
 
-function WhatsAppIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
-      <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51l-.57-.01c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.21 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.22 1.36.19 1.87.12.57-.09 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.88 9.89-9.88 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.88-9.88 9.88zm8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89 0-3.18-1.24-6.16-3.48-8.41z" />
-    </svg>
-  );
-}
-
 function SectionHeading({
   eyebrow,
   title: heading,
@@ -107,77 +99,6 @@ function SectionHeading({
 const highlightIcons = [Clock, Home, Sparkles] as const;
 const trustIcons = [ShieldCheck, Leaf, Check] as const;
 
-function Header() {
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="mx-auto flex h-18 max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
-        <a href="#beranda" className="shrink-0" aria-label={brand.name}>
-          <img src={logo.url} alt={brand.name} width={640} height={221} className="h-11 w-auto" />
-        </a>
-        <nav aria-label="Navigasi utama" className="hidden items-center gap-7 lg:flex">
-          {navLinks.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <div className="flex items-center gap-2">
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noreferrer"
-            className={`${btnPrimary} px-5 py-2.5 max-sm:hidden`}
-          >
-            Pesan Sekarang
-          </a>
-          <button
-            type="button"
-            onClick={() => setOpen((v) => !v)}
-            aria-expanded={open}
-            aria-label={open ? "Tutup menu" : "Buka menu"}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-border bg-secondary text-foreground lg:hidden"
-          >
-            {open ? <X className="size-5" /> : <Menu className="size-5" />}
-          </button>
-        </div>
-      </div>
-      {open ? (
-        <nav
-          aria-label="Navigasi seluler"
-          className="border-t border-border bg-background px-5 py-4 lg:hidden"
-        >
-          <ul className="grid gap-1">
-            {navLinks.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-3 text-sm font-medium text-foreground hover:bg-secondary"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-          <a
-            href={whatsappLink()}
-            target="_blank"
-            rel="noreferrer"
-            className={`${btnPrimary} mt-3 w-full`}
-          >
-            Pesan Sekarang
-          </a>
-        </nav>
-      ) : null}
-    </header>
-  );
-}
-
 function Index() {
   return (
     <div id="beranda" className="min-h-screen bg-background text-foreground">
@@ -197,7 +118,7 @@ function Index() {
         </div>
       </div>
 
-      <Header />
+      <SiteHeader />
 
       <main>
         {/* Hero */}
@@ -607,70 +528,7 @@ function Index() {
         </section>
       </main>
 
-      <footer className="border-t border-border bg-secondary">
-        <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-[1.4fr_1fr_1fr]">
-          <div>
-            <img
-              src={logo.url}
-              alt={brand.name}
-              width={640}
-              height={221}
-              loading="lazy"
-              className="h-12 w-auto"
-            />
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
-              Layanan massage dan spa panggilan 24 jam untuk rumah, hotel, dan apartemen di area{" "}
-              {brand.area}.
-            </p>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Menu</p>
-            <ul className="mt-4 grid gap-2.5">
-              {navLinks.map((l) => (
-                <li key={l.href}>
-                  <a href={l.href} className="text-sm text-muted-foreground hover:text-foreground">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Kontak</p>
-            <ul className="mt-4 grid gap-3 text-sm text-muted-foreground">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                {brand.area}
-              </li>
-              <li>
-                <a
-                  href={brand.phoneHref}
-                  className="flex items-start gap-2.5 hover:text-foreground"
-                >
-                  <Phone className="mt-0.5 size-4 shrink-0 text-primary" aria-hidden="true" />
-                  {brand.phoneDisplay}
-                </a>
-              </li>
-              <li>
-                <a
-                  href={whatsappLink()}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-start gap-2.5 hover:text-foreground"
-                >
-                  <WhatsAppIcon className="mt-0.5 size-4 shrink-0 text-primary" />
-                  WhatsApp
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <div className="border-t border-border">
-          <p className="mx-auto max-w-6xl px-5 py-5 text-xs text-muted-foreground sm:px-8">
-            © {brand.name}. Seluruh hak cipta dilindungi.
-          </p>
-        </div>
-      </footer>
+      <SiteFooter />
 
       <a
         href={whatsappLink()}

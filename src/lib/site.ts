@@ -14,13 +14,130 @@ export function whatsappLink(message?: string) {
   return `https://wa.me/${brand.whatsappNumber}?text=${encodeURIComponent(text)}`;
 }
 
-export const navLinks = [
-  { label: "Keunggulan", href: "#keunggulan" },
-  { label: "Cara Pesan", href: "#cara-pesan" },
-  { label: "Layanan", href: "#layanan" },
-  { label: "Harga", href: "#harga" },
-  { label: "Area", href: "#area" },
-  { label: "FAQ", href: "#faq" },
+export type NavEntry = { label: string; sub?: readonly string[] };
+export type NavGroup = { title?: string; items: readonly NavEntry[] };
+export type NavItem = { label: string; current?: boolean; groups?: readonly NavGroup[] };
+
+// Menu items are display-only for now: their pages do not exist yet.
+export const mainNav: readonly NavItem[] = [
+  { label: "Beranda", current: true },
+  {
+    label: "Layanan",
+    groups: [
+      {
+        title: "Pijat Tubuh (Body Massage)",
+        items: [
+          { label: "Full Body Massage" },
+          { label: "Traditional / Javanese & Balinese Massage" },
+          { label: "Swedish Massage" },
+          { label: "Deep Tissue Massage" },
+          { label: "Sport Massage" },
+          { label: "Thai Massage" },
+        ],
+      },
+      {
+        title: "Perawatan Khusus & Spa",
+        items: [
+          { label: "Hot Stone Massage" },
+          { label: "Aromaterapi" },
+          { label: "Lulur & Body Scrub" },
+          { label: "Prenatal Massage (Ibu Hamil)" },
+          { label: "Couple Massage" },
+        ],
+      },
+      {
+        title: "Refleksi & Terapi Tradisional",
+        items: [
+          { label: "Reflexology" },
+          { label: "Foot Reflexology" },
+          { label: "Face Acupressure" },
+          { label: "Scrape / Kerikan" },
+        ],
+      },
+    ],
+  },
+  {
+    label: "Area Layanan",
+    groups: [
+      {
+        title: "Jabodetabek",
+        items: [
+          {
+            label: "Jakarta",
+            sub: ["Pusat", "Selatan", "Barat", "Timur", "Utara", "Kemang", "Senayan", "Blok M"],
+          },
+          { label: "Tangerang" },
+          { label: "Serpong" },
+          { label: "Bekasi" },
+          { label: "Cikarang" },
+          { label: "Depok" },
+          { label: "Cibubur" },
+          { label: "Bogor" },
+        ],
+      },
+      {
+        title: "Jawa Barat & Jawa Tengah",
+        items: [
+          { label: "Bandung", sub: ["Lembang", "Buah Batu", "Setiabudi"] },
+          { label: "Yogyakarta", sub: ["Seturan", "Jalan Kaliurang", "Bantul", "Kotabaru"] },
+        ],
+      },
+      {
+        title: "Jawa Timur",
+        items: [{ label: "Surabaya", sub: ["Timur", "Selatan"] }, { label: "Sidoarjo" }],
+      },
+      {
+        title: "Bali & Luar Jawa",
+        items: [
+          {
+            label: "Bali",
+            sub: [
+              "Seminyak",
+              "Canggu",
+              "Kerobokan",
+              "Kuta",
+              "Ubud",
+              "Jimbaran",
+              "Nusa Dua",
+              "Tanjung Benoa",
+              "Sanur",
+            ],
+          },
+          { label: "Batam" },
+        ],
+      },
+    ],
+  },
+  { label: "Promo" },
+  { label: "Blog" },
+  {
+    label: "Tentang Kami",
+    groups: [{ items: [{ label: "Profil Kami" }, { label: "FAQ" }, { label: "Kontak" }] }],
+  },
+];
+
+export const footerNav = [
+  {
+    title: "Informasi & Bantuan",
+    items: [
+      "Tentang Kami",
+      "Cara Pemesanan",
+      "FAQ (Tanya Jawab)",
+      "Hubungi Kami",
+      "Lowongan Terapis",
+    ],
+  },
+  {
+    title: "Layanan Populer",
+    items: [
+      "Massage Panggilan 24 Jam",
+      "Pijat Panggilan Terapis Wanita",
+      "Massage Panggilan Hotel Jakarta",
+      "Massage Panggilan Apartemen Jakarta",
+      "Massage Terdekat",
+    ],
+  },
+  { title: "Legal", items: ["Privacy Policy", "Terms of Service"] },
 ] as const;
 
 export const heroPoints = [
